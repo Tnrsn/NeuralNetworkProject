@@ -1,8 +1,12 @@
 """A small, cross-platform Tkinter app for Track A clothing annotations.
 
-Run from the project root with:  python annotator.py
+Run from the project root with:
+  python labeling/annotator.py                           # default CSV
+  python labeling/annotator.py data/labels_p1.csv        # person 1
+  python labeling/annotator.py data/labels_p2.csv        # person 2
+
 Expected inputs:
-  data/labels_template.csv
+  data/labels_template.csv (or the CSV given as argument)
   data/cropped/<image_id>.jpg
 """
 
@@ -11,14 +15,16 @@ from __future__ import annotations
 import csv
 import os
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 
-ROOT = Path(__file__).resolve().parent
-CSV_PATH = ROOT / "data" / "labels_template.csv"
+ROOT = Path(__file__).resolve().parent.parent
+# CSV path from command-line argument, defaulting to data/labels_template.csv
+CSV_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "labels_template.csv"
 IMAGE_DIR = ROOT / "data" / "cropped"
 
 # Display labels are also the labels saved in the CSV.
