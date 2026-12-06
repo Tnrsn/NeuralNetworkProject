@@ -110,3 +110,43 @@ image [B,3,224,224]
 
 4. **Q: Why use `-1e9` instead of `-inf` for masking?**
    A: `-inf` can produce NaN gradients when backpropagating through softmax. `-1e9` is large enough that softmax gives ~0 probability but stays numerically stable.
+
+---
+
+## M4 — Dataset (`src/dataset.py`)
+
+**What was built**
+- `src/dataset.py`: loads label CSVs, validates against taxonomy, encodes labels to indices, builds PyTorch Dataset and DataLoaders with train/val split
+- `outputs/m4_label_check.png`: 4×4 image grid with labels for visual verification
+
+**Key decisions**
+- **Read with `keep_default_na=False`** so pandas doesn't turn the string `"N/A"` into `NaN`. Sleeve "N/A" means "no sleeve for this category" — it's a valid value, not missing data.
+- **Skip unlabeled rows** (empty `garment_length`) so we can train on whatever is labeled so far. As labeling progresses, the dataset grows automatically.
+- **Sleeve index = -100 for no-sleeve categories.** PyTorch's `CrossEntropyLoss(ignore_index=-100)` will skip these in the loss — the model isn't penalised for sleeve predictions on shorts/trousers/skirts.
+- **No random crops** in augmentation — cropping could cut off the hem or cuffs, changing what the true label should be. We use resize, flip, color jitter and mild rotation instead.
+- **Rare-class handling in split:** If a garment_length class has fewer than 2 samples, it goes entirely to train (can't stratify with 1 sample). Avoids crashes on partially-labeled data.
+
+**Data flow**
+```
+labels_p1.csv + labels_p2.csv
+  → pd.concat → drop unlabeled → validate → encode indices
+  → make_split (80/20 stratified by garment_length)
+  → TrackADataset (loads image, applies transforms)
+  → DataLoader (batches of 32)
+  → (images [32,3,224,224], category_id [32], sleeve_idx [32], length_idx [32])
+```
+
+**Concepts**
+- **ImageNet normalisation:** The backbone was pretrained on ImageNet, where images were normalised with mean=[0.485, 0.456, 0.406] and std=[0.229, 0.224, 0.225]. We must apply the same normalisation so the features match what the backbone expects.
+- **Stratified split:** Ensures each garment_length class appears in both train and val in the same proportion. Without this, rare classes might end up entirely in one split.
+- **`ignore_index=-100`:** A PyTorch convention. When CrossEntropyLoss sees a target of -100, it skips that sample entirely — no gradient, no loss contribution. Perfect for categories without sleeves.
+
+**Likely instructor questions**
+1. **Q: Why not just drop columns with "N/A" or use NaN for missing sleeves?**
+   A: We need to distinguish "this category has no sleeve" (→ ignore in loss) from "not labeled yet" (→ skip the row entirely). -100 and empty string serve these two different purposes.
+
+2. **Q: Why ImageNet mean/std and not compute your own from the garment images?**
+   A: The backbone was trained with ImageNet normalisation. Using different values would shift the input distribution away from what the pretrained layers expect, hurting transfer learning.
+
+3. **Q: Why is random cropping dangerous for this task?**
+   A: A crop that cuts off the bottom hem could make a "maxi" dress look "knee-length". The label would be wrong for the visible portion. Resize preserves the full garment.
