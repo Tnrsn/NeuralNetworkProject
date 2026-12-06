@@ -67,3 +67,46 @@ Per-milestone explanations, decisions, concepts, and likely instructor questions
 
 5. **Q: Could you have used a 2D list instead of a dict for `CATEGORIES`?**
    A: Yes, but a dict keyed by `category_id` (1–13) is more readable and less error-prone than a list where you'd need to remember index 0 is category 1.
+
+---
+
+## M3 — Model + Masking (`src/model.py`, `src/masking.py`)
+
+**What was built**
+- `src/model.py`: `TrackAModel` — pretrained ResNet-18 backbone with two classification heads (sleeve: 5, length: 9), plus `set_backbone_trainable()` for freeze/unfreeze
+- `src/masking.py`: `apply_mask()` — sets disallowed logits to `-1e9` using the mask tensors from `taxonomy.py`
+
+**Key decisions**
+- **`nn.Identity()` replaces the backbone's `fc` layer** so the backbone outputs the 512-d feature vector instead of 1000 ImageNet classes. We read `fc.in_features` before replacing it, so this works for any ResNet variant (512 for resnet18, 2048 for resnet50).
+- **Dropout before both heads** (default 0.2) — a simple regulariser to reduce overfitting on a small dataset. The rate comes from the config, not hard-coded.
+- **Masking uses `-1e9` not `-inf`** — both make softmax give ~0 probability, but `-inf` can cause NaN in gradients during training. `-1e9` is safe.
+- **`mask_table.to(logits.device)`** — the mask is built on CPU in taxonomy.py, but training may run on GPU. This line moves it to match.
+
+**Data flow**
+```
+image [B,3,224,224]
+  → backbone (ResNet-18, fc=Identity) → features [B,512]
+  → dropout → features [B,512]
+  → sleeve_head Linear(512,5) → sleeve_logits [B,5]
+  → length_head Linear(512,9) → length_logits [B,9]
+  → apply_mask(sleeve_logits, cats, SLEEVE_MASK) → masked [B,5]
+  → apply_mask(length_logits, cats, LENGTH_MASK) → masked [B,9]
+```
+
+**Concepts**
+- **Transfer learning:** Using a model pretrained on ImageNet (1.2M images, 1000 classes) and replacing only the final layer. The early layers already detect edges, textures and shapes that transfer to garment images.
+- **`nn.Identity()`:** A module that returns its input unchanged. By replacing `fc` with it, the backbone's forward pass stops at the feature vector instead of classifying into 1000 ImageNet classes.
+- **Two-stage training:** Stage A freezes backbone weights (`requires_grad=False`) and trains only the new heads. Stage B unfreezes everything for fine-tuning with a smaller learning rate on the backbone.
+
+**Likely instructor questions**
+1. **Q: Why replace `fc` with `Identity()` instead of just accessing an intermediate layer?**
+   A: ResNet's `forward()` runs the full pipeline including `fc`. Replacing `fc` with Identity is the simplest way to get the feature vector without rewriting the forward method.
+
+2. **Q: Why not apply softmax in the model's forward()?**
+   A: `CrossEntropyLoss` expects raw logits — it applies log-softmax internally. Adding softmax would double-apply it, breaking the loss computation.
+
+3. **Q: What would happen if you masked after the loss instead of before?**
+   A: The loss would penalise the model for not predicting disallowed classes, wasting gradient signal. Masking before the loss means the model only learns from valid options.
+
+4. **Q: Why use `-1e9` instead of `-inf` for masking?**
+   A: `-inf` can produce NaN gradients when backpropagating through softmax. `-1e9` is large enough that softmax gives ~0 probability but stays numerically stable.
