@@ -17,13 +17,13 @@
 452697186,long sleeve top,long,hip
 452697189,long sleeve top,long,hip
 452701581,long sleeve top,long,above hip
-452701633,short sleeve top,short,hip
+452701633,short sleeve top,short,above hip
 452701667,short sleeve top,elbow,hip
 452701871,long sleeve top,¾,waist
 452701948,vest,sleeveless,hip
 452701959,vest,sleeveless,waist
 452702009,vest,sleeveless,waist
-452702057,long sleeve top,long,hip
+452702057,long sleeve top,long,waist
 452707730,short sleeve top,elbow,waist
 452707819,short sleeve top,short,knee
 452707887,long sleeve top,long,above hip
@@ -33,13 +33,13 @@
 452708230,short sleeve top,short,hip
 452708280,long sleeve top,¾,hip
 452708285,long sleeve top,long,above knee
-452708363,short sleeve top,short,above hip
+452708363,short sleeve top,short,waist
 452708364,short sleeve top,short,above hip
 452708366,short sleeve top,short,hip
 452708368,short sleeve top,short,above hip
 452708403,long sleeve top,long,hip
 452712953,short sleeve top,elbow,hip
-452713407,long sleeve top,long,hip
+452713407,long sleeve top,long,waist
 452713423,short sleeve top,elbow,hip
 452713430,short sleeve top,elbow,hip
 452713559,short sleeve top,short,hip
@@ -60,7 +60,7 @@
 452723192,short sleeve top,short,hip
 452723263,long sleeve top,long,above hip
 452723309,long sleeve top,long,hip
-452723341,long sleeve top,long,above hip
+452723341,long sleeve top,long,waist
 452723378,short sleeve top,elbow,above hip
 452723468,short sleeve top,elbow,above hip
 452723478,long sleeve top,long,hip
@@ -70,7 +70,7 @@
 452723636,vest,sleeveless,waist
 452723700,long sleeve top,long,waist
 452723711,short sleeve top,elbow,hip
-452723712,long sleeve top,long,above hip
+452723712,long sleeve top,long,waist
 452723799,short sleeve top,elbow,above hip
 452728908,long sleeve top,long,above hip
 452728944,vest,sleeveless,hip
@@ -114,7 +114,7 @@
 452739664,short sleeve top,short,waist
 452739676,vest,sleeveless,hip
 452739685,sling dress,sleeveless,maxi
-452739719,long sleeve top,¾,hip
+452739719,long sleeve top,long,hip
 452739721,long sleeve top,¾,hip
 452739864,long sleeve top,¾,waist
 452744044,short sleeve top,elbow,waist
@@ -154,7 +154,7 @@
 453677824,vest,sleeveless,waist
 453717106,long sleeve top,long,above hip
 453731622,long sleeve top,long,waist
-453749762,short sleeve top,elbow,waist
+453749762,short sleeve top,short,waist
 453765905,long sleeve top,long,waist
 453765961,short sleeve top,elbow,above hip
 453841267,long sleeve top,long,above hip
@@ -202,7 +202,7 @@
 455947608,vest,sleeveless,waist
 455947736,short sleeve top,elbow,cropped
 455950465,vest dress,sleeveless,midi
-455965835,short sleeve top,elbow,waist
+455965835,short sleeve top,short,waist
 455965838,short sleeve top,elbow,above hip
 455975037,vest,sleeveless,knee
 455975498,short sleeve top,short,above hip
@@ -310,7 +310,7 @@
 460011579,long sleeve top,long,waist
 460011664,long sleeve top,long,waist
 460044343,trousers,N/A,floor
-460044353,short sleeve top,elbow,waist
+460044353,short sleeve top,short,waist
 460046211,long sleeve top,long,waist
 460294104,short sleeve top,elbow,above hip
 460396434,short sleeve top,elbow,above hip
@@ -341,7 +341,7 @@
 462010845,long sleeve top,long,waist
 462023291,vest,sleeveless,above hip
 462023309,long sleeve top,long,waist
-462100540,short sleeve top,elbow,waist
+462100540,short sleeve top,elbow,cropped
 462185185,short sleeve top,elbow,waist
 462199706,long sleeve top,¾,waist
 462239670,short sleeve top,short,waist
@@ -360,7 +360,7 @@
 462613938,short sleeve top,elbow,above hip
 462613945,long sleeve top,¾,above hip
 462613947,long sleeve top,long,above hip
-462614001,short sleeve top,short,above hip
+462614001,short sleeve top,short,waist
 462627326,long sleeve top,long,waist
 463001104,long sleeve top,long,above hip
 463001105,short sleeve top,short,waist
@@ -390,7 +390,7 @@
 463408129,long sleeve top,long,hip
 463416037,long sleeve top,long,waist
 463416049,long sleeve top,long,waist
-463416050,long sleeve top,long,waist
+463416050,long sleeve top,long,above hip
 463485717,long sleeve top,long,waist
 463491648,short sleeve top,elbow,waist
 463491649,short sleeve top,elbow,waist
@@ -419,7 +419,7 @@
 463768167,long sleeve top,long,above hip
 463769297,long sleeve top,¾,waist
 463782873,long sleeve top,long,waist
-463868787,long sleeve top,long,waist
+463868787,long sleeve top,long,above hip
 463887778,sling,sleeveless,cropped
 463985671,long sleeve top,long,waist
 463985717,long sleeve top,long,above hip
@@ -483,7 +483,7 @@
 466296090,short sleeve top,elbow,above hip
 466308055,short sleeve top,short,cropped
 466325704,long sleeve top,¾,waist
-466358617,short sleeve top,elbow,above hip
+466358617,short sleeve top,short,above hip
 466558681,short sleeve top,short,waist
 466672801,long sleeve top,long,waist
 466672802,long sleeve top,long,waist
@@ -501,7 +501,7 @@
 467608352,long sleeve top,¾,above hip
 467608375,long sleeve top,long,hip
 467644298,long sleeve top,long,waist
-467647081,long sleeve top,¾,waist
+467647081,long sleeve top,long,waist
 467667527,long sleeve top,long,above hip
 467667528,long sleeve top,long,above hip
 467673408,vest,sleeveless,above hip
@@ -541,8 +541,8 @@
 470109956,long sleeve top,long,waist
 470151281,long sleeve top,long,hip
 470151285,short sleeve top,short,above hip
-470151315,vest,sleeveless,waist
-470171986,trousers,N/A,floor
+470151315,vest,sleeveless,cropped
+470171986,trousers,,maxi
 470177051,long sleeve top,long,waist
 470177112,vest,sleeveless,waist
 470181970,short sleeve top,short,hip
@@ -563,7 +563,7 @@
 470562849,long sleeve top,long,waist
 470572127,vest,sleeveless,cropped
 470572131,vest,sleeveless,above hip
-470874202,short sleeve top,short,hip
+470874202,short sleeve top,short,waist
 470874214,long sleeve top,¾,waist
 471008349,long sleeve top,long,waist
 471070813,long sleeve top,long,waist
@@ -634,7 +634,7 @@
 473004122,long sleeve top,long,above hip
 473010851,long sleeve top,long,above hip
 473026396,long sleeve top,long,waist
-473026413,long sleeve top,long,waist
+473026413,long sleeve top,long,above hip
 473106653,long sleeve top,long,hip
 473106654,long sleeve top,long,hip
 473299380,short sleeve top,short,waist
@@ -672,7 +672,7 @@
 475594296,vest,sleeveless,waist
 475622387,long sleeve top,long,waist
 476347731,sling,sleeveless,waist
-476689657,short sleeve top,elbow,waist
+476689657,short sleeve top,elbow,above hip
 476708783,long sleeve top,long,waist
 476714465,long sleeve top,long,above hip
 476714472,long sleeve top,long,above hip
@@ -781,7 +781,7 @@
 481157321,long sleeve top,long,hip
 481157322,long sleeve top,long,hip
 481157326,long sleeve top,long,above hip
-481423889,short sleeve top,elbow,above hip
+481423889,short sleeve top,short,above hip
 481439115,long sleeve top,long,waist
 481476866,long sleeve top,long,above hip
 481477040,short sleeve top,elbow,above hip
@@ -836,8 +836,8 @@
 483454696,long sleeve top,long,hip
 483566284,long sleeve top,long,hip
 483566285,long sleeve top,long,waist
-483574398,short sleeve top,short,waist
-483624516,vest,sleeveless,waist
+483574398,trousers,,maxi
+483624516,vest,sleeveless,above hip
 483637804,long sleeve top,long,hip
 483689136,long sleeve top,long,waist
 483702981,vest,sleeveless,cropped
@@ -922,8 +922,8 @@
 487154024,long sleeve top,long,waist
 487467491,long sleeve top,long,above hip
 487526969,long sleeve top,long,waist
-487581855,long sleeve top,long,above hip
-487581856,short sleeve top,elbow,above hip
+487581855,trousers,,maxi
+487581856,short sleeve top,short,above hip
 487581858,long sleeve top,long,above hip
 487614769,long sleeve top,long,above hip
 487763159,long sleeve top,long,hip
@@ -968,12 +968,12 @@
 489664813,long sleeve top,long,waist
 489680662,long sleeve top,long,waist
 489680663,long sleeve top,long,waist
-489681454,long sleeve top,long,above hip
+489681454,long sleeve top,long,waist
 489704244,long sleeve top,long,hip
 489704292,long sleeve top,long,waist
 489709163,long sleeve top,long,above hip
 489709173,long sleeve top,long,waist
-489709177,long sleeve top,long,hip
+489709177,long sleeve top,long,waist
 489856909,short sleeve top,elbow,waist
 489857038,short sleeve top,elbow,above hip
 489857043,long sleeve top,long,waist
@@ -1009,7 +1009,7 @@
 492915143,long sleeve top,long,above hip
 493315433,long sleeve top,long,hip
 493315437,short sleeve top,elbow,above hip
-493332018,long sleeve top,long,waist
+493332018,long sleeve top,long,above hip
 493432848,long sleeve top,long,waist
 493502261,short sleeve top,elbow,waist
 493502263,short sleeve top,elbow,above hip
@@ -1021,7 +1021,7 @@
 493751514,long sleeve top,long,waist
 493751516,long sleeve top,long,cropped
 493757922,long sleeve top,long,above hip
-493757925,long sleeve top,long,above hip
+493757925,long sleeve top,long,waist
 494025536,long sleeve top,long,above hip
 494093089,long sleeve top,long,hip
 494236954,long sleeve top,long,above hip
@@ -1033,7 +1033,7 @@
 494479867,long sleeve top,long,hip
 494490277,long sleeve top,long,above hip
 494490279,long sleeve top,long,waist
-494490286,long sleeve top,long,waist
+494490286,long sleeve top,long,above hip
 494511174,long sleeve top,long,waist
 494511186,long sleeve top,long,waist
 494511194,long sleeve top,long,above hip
@@ -1103,7 +1103,7 @@
 495004196,vest,sleeveless,waist
 495004199,vest,sleeveless,waist
 495004202,long sleeve top,long,above hip
-495004204,vest,sleeveless,above hip
+495004204,vest,sleeveless,waist
 495004208,short sleeve top,short,waist
 495004209,long sleeve top,long,above hip
 495004211,short sleeve top,elbow,hip
@@ -1121,7 +1121,7 @@
 495238040,long sleeve top,long,waist
 495238043,long sleeve top,long,waist
 495289673,long sleeve top,long,above hip
-495289692,short sleeve top,elbow,above hip
+495289692,short sleeve top,short,above hip
 495289699,long sleeve top,long,waist
 495289700,long sleeve top,long,waist
 495289703,long sleeve top,long,waist
@@ -1134,7 +1134,7 @@
 495289790,long sleeve top,long,above hip
 495289793,long sleeve top,long,above hip
 495289802,long sleeve top,long,waist
-495289808,long sleeve top,long,waist
+495289808,long sleeve top,long,above hip
 495289815,long sleeve top,long,waist
 495289820,short sleeve top,short,above hip
 495289822,vest,sleeveless,hip
@@ -1147,7 +1147,7 @@
 495669919,long sleeve top,long,waist
 495669927,short sleeve top,short,waist
 495669928,short sleeve top,short,waist
-495670064,long sleeve top,long,waist
+495670064,long sleeve top,long,above hip
 495674772,long sleeve top,long,waist
 495675018,long sleeve top,long,waist
 495675028,long sleeve top,long,waist
@@ -1295,11 +1295,11 @@
 503121009,long sleeve top,long,waist
 503368366,long sleeve top,long,waist
 503415669,long sleeve top,long,waist
-503415683,long sleeve top,long,waist
+503415683,long sleeve top,long,above hip
 503415699,short sleeve top,elbow,waist
 503416181,long sleeve top,long,waist
 503416184,long sleeve top,long,waist
-503416224,short sleeve top,short,waist
+503416224,long sleeve top,long,above hip
 503416305,long sleeve top,long,waist
 503416608,long sleeve top,long,above hip
 503417204,short sleeve top,elbow,waist
@@ -1327,7 +1327,7 @@
 503783150,short sleeve top,short,cropped
 503986515,long sleeve top,long,hip
 503986640,long sleeve top,long,waist
-503986856,long sleeve top,long,waist
+503986856,long sleeve top,long,cropped
 503986859,long sleeve top,long,waist
 503986920,long sleeve top,long,hip
 504021989,short sleeve top,short,waist
@@ -1344,7 +1344,7 @@
 505038695,long sleeve top,long,hip
 505121891,long sleeve top,long,waist
 505335292,long sleeve top,long,waist
-505335293,long sleeve top,long,above hip
+505335293,long sleeve top,long,waist
 505335537,long sleeve top,long,above hip
 505335538,long sleeve top,long,above hip
 505376148,long sleeve top,long,above hip
@@ -1358,7 +1358,7 @@
 506757339,long sleeve top,long,hip
 506838514,long sleeve top,long,above hip
 507049836,short sleeve top,short,waist
-507259907,long sleeve top,long,waist
+507259907,trousers,,maxi
 507259908,long sleeve top,long,above hip
 507259909,long sleeve top,long,waist
 507260268,long sleeve top,long,above hip
@@ -1372,7 +1372,7 @@
 452697052,shorts,,above knee
 452697060,trousers,,floor
 452697214,shorts,,above knee
-452697218,trousers,,midi
+452697218,trousers,,maxi
 452697223,trousers,,midi
 452697233,vest dress,sleeveless,midi
 452697254,vest dress,sleeveless,above knee
@@ -1381,7 +1381,7 @@
 452701527,trousers,,floor
 452701968,shorts,,above knee
 452702026,shorts,,knee
-452702040,trousers,,midi
+452702040,trousers,,maxi
 452702108,shorts,,knee
 452707673,trousers,,maxi
 452707687,shorts,,above knee
@@ -1401,7 +1401,7 @@
 452712906,shorts,,above knee
 452712933,trousers,,midi
 452712935,trousers,,midi
-452712938,trousers,,midi
+452712938,trousers,,maxi
 452713112,trousers,,maxi
 452713152,shorts,,above knee
 452713203,short sleeve dress,short,knee
@@ -1409,7 +1409,7 @@
 452713308,shorts,,above knee
 452713309,shorts,,knee
 452713422,long sleeve outwear,long,hip
-452713453,trousers,,maxi
+452713453,trousers,,floor
 452713481,long sleeve outwear,long,hip
 452713555,long sleeve outwear,¾,hip
 452717169,long sleeve outwear,¾,hip
@@ -1428,7 +1428,7 @@
 452723238,vest dress,sleeveless,midi
 452723361,long sleeve outwear,long,above knee
 452723386,shorts,,knee
-452723389,long sleeve outwear,¾,hip
+452723389,long sleeve outwear,long,hip
 452723411,long sleeve outwear,long,knee
 452723458,long sleeve outwear,long,hip
 452723470,long sleeve outwear,long,midi
@@ -1452,7 +1452,7 @@
 452729365,long sleeve outwear,long,above knee
 452729457,long sleeve outwear,long,hip
 452729616,skirt,,midi
-452734822,trousers,,maxi
+452734822,trousers,,floor
 452734832,skirt,,above knee
 452734874,shorts,,above knee
 452735182,shorts,,above knee
@@ -1492,7 +1492,7 @@
 452950423,sling dress,sleeveless,floor
 452959016,sling dress,sleeveless,above knee
 452960808,long sleeve outwear,long,hip
-452960810,long sleeve outwear,¾,hip
+452960810,long sleeve outwear,long,hip
 452969403,sling dress,sleeveless,maxi
 452978669,trousers,,floor
 453317431,trousers,,maxi
@@ -1506,7 +1506,7 @@
 453735337,trousers,,midi
 453891895,trousers,,maxi
 453969666,long sleeve outwear,long,knee
-454020483,long sleeve dress,¾,knee
+454020483,long sleeve dress,¾,midi
 454020492,shorts,,above knee
 454283330,shorts,,above knee
 454362676,long sleeve outwear,long,hip
@@ -1643,11 +1643,11 @@
 459127753,trousers,,maxi
 459142362,trousers,,maxi
 459158367,vest dress,sleeveless,midi
-459158416,short sleeve dress,elbow,above knee
+459158416,short sleeve dress,short,above knee
 459158460,shorts,,knee
 459159642,long sleeve outwear,long,hip
 459175343,shorts,,above knee
-459175356,shorts,,knee
+459175356,shorts,,above knee
 459267350,sling dress,sleeveless,midi
 459402710,trousers,,floor
 459402718,vest dress,sleeveless,above knee
@@ -1685,7 +1685,7 @@
 460044344,long sleeve outwear,long,hip
 460044348,trousers,,floor
 460044356,shorts,,above knee
-460046205,shorts,,knee
+460046205,shorts,,above knee
 460046216,vest dress,sleeveless,floor
 460046227,short sleeve dress,elbow,midi
 460046239,sling dress,sleeveless,above knee
@@ -1737,12 +1737,12 @@
 462199697,trousers,,floor
 462199724,vest dress,sleeveless,maxi
 462202184,long sleeve outwear,long,above knee
-462224874,long sleeve outwear,long,maxi
+462224874,long sleeve outwear,long,hip
 462227000,short sleeve outwear,elbow,hip
 462227010,shorts,,knee
 462239682,long sleeve outwear,long,hip
 462337549,skirt,,midi
-462389827,long sleeve outwear,long,hip
+462389827,long sleeve outwear,long,above knee
 462389832,vest dress,sleeveless,maxi
 462389846,skirt,,midi
 462397293,skirt,,midi
@@ -1892,7 +1892,7 @@
 465032696,skirt,,midi
 465035382,skirt,,above knee
 465115741,vest dress,sleeveless,midi
-465142813,trousers,,maxi
+465142813,trousers,,floor
 465158738,long sleeve outwear,long,hip
 465180327,trousers,,maxi
 465227426,trousers,,floor
@@ -1926,7 +1926,7 @@
 466358624,long sleeve outwear,long,hip
 466372834,trousers,,maxi
 466372846,skirt,,midi
-466452133,skirt,,knee
+466452133,skirt,,midi
 466452417,trousers,,maxi
 466719777,skirt,,midi
 466778688,long sleeve outwear,long,hip
@@ -1934,7 +1934,7 @@
 466821826,trousers,,maxi
 466854716,skirt,,above knee
 466854717,vest dress,sleeveless,above knee
-467037038,shorts,,knee
+467037038,shorts,,above knee
 467037039,shorts,,knee
 467037041,shorts,,knee
 467037042,shorts,,above knee
@@ -1955,7 +1955,7 @@
 467648282,trousers,,maxi
 467670086,trousers,,floor
 467670088,shorts,,above knee
-467673411,trousers,,maxi
+467673411,trousers,,floor
 467677311,long sleeve outwear,long,hip
 467686105,skirt,,midi
 468012408,skirt,,above knee
@@ -1974,7 +1974,7 @@
 468302251,sling dress,sleeveless,midi
 468302253,sling dress,sleeveless,maxi
 468302257,short sleeve outwear,elbow,hip
-468313831,trousers,,maxi
+468313831,trousers,,floor
 468313878,shorts,,knee
 468336569,vest dress,sleeveless,above knee
 468336589,trousers,,floor
@@ -1989,7 +1989,7 @@
 468863778,trousers,,floor
 468863871,trousers,,maxi
 468888691,short sleeve outwear,elbow,hip
-468894182,short sleeve dress,elbow,midi
+468894182,short sleeve dress,short,midi
 468896716,shorts,,above knee
 468896742,vest dress,sleeveless,floor
 468916411,long sleeve outwear,long,hip
@@ -2006,7 +2006,7 @@
 469503501,long sleeve outwear,long,hip
 469535905,long sleeve outwear,long,knee
 469535908,long sleeve outwear,long,knee
-469535913,trousers,,maxi
+469535913,trousers,,floor
 469540747,sling dress,sleeveless,midi
 470095710,trousers,,maxi
 470095717,vest dress,sleeveless,maxi
@@ -2023,7 +2023,7 @@
 470172021,trousers,,floor
 470177069,skirt,,midi
 470177090,long sleeve outwear,long,hip
-470181968,trousers,,maxi
+470181968,trousers,,floor
 470181975,sling dress,sleeveless,midi
 470181983,short sleeve dress,short,midi
 470193546,long sleeve outwear,long,knee
@@ -2070,10 +2070,10 @@
 471477763,vest dress,sleeveless,above knee
 471485577,shorts,,above knee
 471507747,long sleeve outwear,long,hip
-471507753,long sleeve outwear,long,above knee
+471507753,long sleeve outwear,long,hip
 471507768,skirt,,midi
 471507774,vest dress,sleeveless,midi
-471620341,shorts,,knee
+471620341,shorts,,above knee
 471620345,long sleeve outwear,long,hip
 471620350,trousers,,floor
 471620363,trousers,,floor
@@ -2098,7 +2098,7 @@
 471890805,long sleeve outwear,long,hip
 471903847,long sleeve outwear,long,hip
 471903856,skirt,,maxi
-472099233,trousers,,maxi
+472099233,trousers,,floor
 472103288,short sleeve dress,short,midi
 472133446,trousers,,floor
 472151195,sling dress,sleeveless,above knee
@@ -2155,9 +2155,9 @@
 474540087,long sleeve dress,¾,midi
 474783072,long sleeve outwear,long,hip
 474787096,trousers,,floor
-474806646,long sleeve outwear,long,above knee
+474806646,long sleeve outwear,long,knee
 474906562,skirt,,maxi
-474947521,trousers,,maxi
+474947521,trousers,,floor
 475043387,trousers,,maxi
 475043389,trousers,,maxi
 475043411,shorts,,knee
@@ -2186,11 +2186,11 @@
 476797579,vest dress,sleeveless,above knee
 476807128,trousers,,floor
 477228813,long sleeve outwear,long,hip
-477228814,trousers,,midi
+477228814,trousers,,maxi
 477234379,trousers,,floor
 477234703,long sleeve outwear,long,hip
 477244465,trousers,,maxi
-477244506,shorts,,knee
+477244506,shorts,,above knee
 477250152,trousers,,maxi
 477250153,trousers,,maxi
 477250167,long sleeve outwear,long,hip
@@ -2239,7 +2239,7 @@
 478668200,trousers,,maxi
 478696639,trousers,,maxi
 479051180,vest dress,sleeveless,floor
-479059518,trousers,,maxi
+479059518,trousers,,floor
 479076634,trousers,,maxi
 479094964,long sleeve dress,long,midi
 479118347,trousers,,floor
@@ -2267,7 +2267,7 @@
 479611100,long sleeve outwear,long,hip
 479690155,skirt,,above knee
 479696146,long sleeve dress,long,midi
-479697241,short sleeve dress,elbow,knee
+479697241,short sleeve dress,short,midi
 479725447,sling dress,sleeveless,maxi
 479725448,sling dress,sleeveless,maxi
 479745474,sling dress,sleeveless,maxi
@@ -2301,7 +2301,7 @@
 480204657,trousers,,maxi
 480220189,long sleeve dress,long,above knee
 480228815,vest dress,sleeveless,above knee
-480248072,long sleeve outwear,long,above knee
+480248072,long sleeve outwear,long,hip
 480257864,sling dress,sleeveless,midi
 480262202,long sleeve outwear,long,hip
 480270408,trousers,,maxi
@@ -2423,8 +2423,8 @@
 484122606,vest dress,sleeveless,midi
 484122614,trousers,,floor
 484127514,short sleeve dress,short,midi
-484155931,long sleeve outwear,long,above knee
-484155932,trousers,,maxi
+484155931,long sleeve outwear,long,hip
+484155932,trousers,,floor
 484155944,skirt,,above knee
 484155946,trousers,,maxi
 484282065,trousers,,maxi
@@ -2688,7 +2688,7 @@
 493419870,skirt,,midi
 493501527,vest dress,sleeveless,midi
 493502233,trousers,,floor
-493502264,long sleeve outwear,long,above knee
+493502264,long sleeve outwear,long,hip
 493522964,skirt,,above knee
 493588336,vest dress,sleeveless,above knee
 493609929,short sleeve dress,elbow,above knee
@@ -2726,7 +2726,7 @@
 494621297,long sleeve outwear,long,knee
 494621356,long sleeve outwear,long,hip
 494640129,vest dress,sleeveless,maxi
-494845970,trousers,,maxi
+494845970,trousers,,floor
 494860952,long sleeve outwear,long,hip
 494860959,long sleeve outwear,long,hip
 494860964,long sleeve outwear,long,hip
@@ -2802,7 +2802,7 @@
 495684596,long sleeve outwear,long,hip
 495684724,trousers,,maxi
 495689105,trousers,,maxi
-495689115,long sleeve outwear,long,midi
+495689115,long sleeve outwear,long,knee
 495689117,long sleeve outwear,long,midi
 495689147,long sleeve outwear,long,hip
 495693641,long sleeve outwear,long,hip
@@ -2934,7 +2934,7 @@
 498385685,trousers,,maxi
 498515409,sling dress,sleeveless,maxi
 498638853,trousers,,floor
-498638854,trousers,,maxi
+498638854,trousers,,floor
 498678455,long sleeve outwear,long,hip
 498699141,trousers,,maxi
 498720837,skirt,,midi
@@ -3041,7 +3041,7 @@
 503416828,trousers,,maxi
 503417017,shorts,,above knee
 503417779,trousers,,floor
-503417850,trousers,,midi
+503417850,trousers,,maxi
 503417983,long sleeve outwear,long,hip
 503418279,long sleeve outwear,long,above knee
 503418352,trousers,,maxi
@@ -3079,9 +3079,9 @@
 503745098,skirt,,knee
 503745102,shorts,,above knee
 503783128,long sleeve outwear,long,hip
-503783130,long sleeve outwear,long,hip
+503783130,trousers,,floor
 503783138,long sleeve outwear,long,hip
-503783145,trousers,,maxi
+503783145,trousers,,floor
 503986511,long sleeve outwear,long,midi
 503986513,long sleeve outwear,long,midi
 503986688,sling dress,sleeveless,maxi
@@ -3099,7 +3099,7 @@
 505038944,skirt,,midi
 505070535,long sleeve outwear,long,hip
 505070538,trousers,,floor
-505070539,trousers,,maxi
+505070539,trousers,,floor
 505121876,skirt,,midi
 505121881,sling dress,sleeveless,knee
 505121882,skirt,,midi
@@ -3118,8 +3118,8 @@
 505376149,long sleeve outwear,long,knee
 505429438,long sleeve outwear,long,knee
 505429446,trousers,,maxi
-505429448,trousers,,maxi
-505429449,long sleeve outwear,¾,hip
+505429448,trousers,,floor
+505429449,long sleeve outwear,long,hip
 505429450,long sleeve outwear,¾,hip
 505559857,trousers,,maxi
 505724400,trousers,,maxi
@@ -3162,7 +3162,7 @@
 507259915,trousers,,maxi
 507260135,long sleeve outwear,long,knee
 507260348,long sleeve outwear,long,hip
-507285392,long sleeve outwear,long,above knee
+507285392,long sleeve outwear,long,hip
 507341635,trousers,,maxi
 507717350,long sleeve outwear,long,hip
 509175597,long sleeve outwear,long,hip
