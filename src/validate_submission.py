@@ -10,7 +10,6 @@ Exits non-zero on any error. Lists every problem found.
 import argparse
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -31,24 +30,13 @@ def validate(json_path, image_dir):
         print(f"ERROR: Cannot read JSON: {e}")
         return False
 
-    # ── Top-level keys ───────────────────────────────────────────────────
-    required_keys = {"group_id", "track", "predictions"}
-    missing = required_keys - set(data.keys())
-    if missing:
-        errors.append(f"Missing top-level keys: {missing}")
-
-    if data.get("track") != "A":
-        errors.append(f"track must be 'A', got '{data.get('track')}'")
-
-    group_id = data.get("group_id", "")
-    if not re.match(r"^G\d\d$", str(group_id)):
-        errors.append(f"group_id must match G\\d\\d, got '{group_id}'")
-
-    predictions = data.get("predictions", [])
-    if not isinstance(predictions, list):
-        errors.append("predictions must be a list")
+    # ── Format: plain JSON array ───────────────────────────────────────
+    if not isinstance(data, list):
+        errors.append(f"JSON must be a list (array), got {type(data).__name__}")
         _report(errors)
         return False
+
+    predictions = data
 
     # ── Collect all test images ──────────────────────────────────────────
     image_dir = Path(image_dir)

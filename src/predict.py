@@ -7,8 +7,7 @@ Usage:
       --config outputs/default/config.yaml \
       --images <test_dir> \
       --categories <category_file> \
-      --group G03 \
-      --out G03_A_submission.json
+      --out submission.json
 """
 
 import argparse
@@ -109,7 +108,7 @@ def read_categories(path):
 
 # ── Prediction ───────────────────────────────────────────────────────────────
 
-def predict(checkpoint_path, config_path, image_dir, category_file, group_id):
+def predict(checkpoint_path, config_path, image_dir, category_file):
     """Run inference and return the submission dict."""
     device = _get_device()
     print(f"Device: {device}")
@@ -175,13 +174,7 @@ def predict(checkpoint_path, config_path, image_dir, category_file, group_id):
                 "attributes": attributes,
             })
 
-    submission = {
-        "group_id": group_id,
-        "track": "A",
-        "predictions": predictions,
-    }
-
-    return submission
+    return predictions
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
@@ -192,23 +185,22 @@ def main():
     parser.add_argument("--config", required=True, help="Path to config.yaml used for training")
     parser.add_argument("--images", required=True, help="Directory with test images")
     parser.add_argument("--categories", required=True, help="Category file (CSV or JSON)")
-    parser.add_argument("--group", required=True, help="Group ID, e.g. G03")
     parser.add_argument("--out", required=True, help="Output JSON path")
     args = parser.parse_args()
 
     start = time.time()
 
-    submission = predict(
+    predictions = predict(
         args.checkpoint, args.config,
-        args.images, args.categories, args.group,
+        args.images, args.categories,
     )
 
-    # Write JSON with UTF-8 so ¾ is not escaped
+    # Write JSON as a plain list with UTF-8 so ¾ is not escaped
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(submission, f, indent=2, ensure_ascii=False)
+        json.dump(predictions, f, indent=2, ensure_ascii=False)
 
     elapsed = time.time() - start
-    print(f"\nWrote {len(submission['predictions'])} predictions to {args.out}")
+    print(f"\nWrote {len(predictions)} predictions to {args.out}")
     print(f"Time: {elapsed:.1f}s")
 
     # Auto-validate

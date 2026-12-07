@@ -5,7 +5,7 @@ You have 20 minutes. Follow these steps in order.
 ## Before 20:00 (do now)
 
 1. Make sure `outputs/default/best.pt` and `outputs/default/config.yaml` exist from a full training run (M6).
-2. Confirm predict.py works on the rehearsal: `PYTHONPATH=. python3 -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --group G03 --out test_rehearsal.json`
+2. Confirm predict.py works on the rehearsal: `PYTHONPATH=. python3 -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --out test_rehearsal.json`
 
 ## At 20:00 — test set released
 
@@ -26,22 +26,21 @@ PYTHONPATH=. python3 -m src.predict \
   --config outputs/default/config.yaml \
   --images data/test/ \
   --categories <path_to_category_file> \
-  --group G03 \
-  --out G03_A_submission.json
+  --out submission.json
 ```
 
-Replace `G03` with your actual group number. Replace `data/test/` and the categories path with the real paths.
+Replace `data/test/` and the categories path with the real paths.
 
 The script automatically runs the validator at the end. If it says **SUCCESS**, go to step 4. If it says **FAILED**, read the errors and fix.
 
 ### Step 4: Quick sanity check (~1 min)
 ```
-head -20 G03_A_submission.json
+head -20 submission.json
 ```
-Spot-check: `track` is `"A"`, group_id looks right, predictions have the right image names, `sleeve_length` is absent for shorts/trousers/skirts (cats 7-9).
+Spot-check: it's a plain JSON array, predictions have the right image names, `sleeve_length` is absent for shorts/trousers/skirts (cats 7-9).
 
 ### Step 5: Submit
-Upload `G03_A_submission.json` per the instructor's instructions.
+Upload `submission.json` per the instructor's instructions.
 
 ## If something goes wrong
 
