@@ -1,0 +1,14 @@
+backbone: resnet18
+batch_size: 32
+class_weights: false
+dropout: 0.2
+epochs_finetune: 1
+epochs_frozen: 1
+image_size: 224
+label_smoothing: 0.0
+lr_backbone: 0.0001
+lr_heads: 0.001
+optimizer: AdamW
+seed: 42
+val_frac: 0.2
+weight_decay: 0.0001

@@ -1,0 +1,51 @@
+image_id,category_id,sleeve_length,garment_length
+test_00001.jpg,8,,maxi
+test_00002.jpg,2,long,waist
+test_00003.jpg,9,,midi
+test_00004.jpg,9,,midi
+test_00005.jpg,12,sleeveless,midi
+test_00006.jpg,2,long,knee
+test_00007.jpg,4,long,hip
+test_00008.jpg,2,long,above hip
+test_00009.jpg,2,long,above hip
+test_00010.jpg,2,long,waist
+test_00011.jpg,2,¾,waist
+test_00012.jpg,2,long,waist
+test_00013.jpg,8,,maxi
+test_00014.jpg,1,elbow,waist
+test_00015.jpg,1,short,waist
+test_00016.jpg,2,long,above hip
+test_00017.jpg,4,long,hip
+test_00018.jpg,8,,floor
+test_00019.jpg,4,long,hip
+test_00020.jpg,2,long,above hip
+test_00021.jpg,4,long,hip
+test_00022.jpg,2,long,above hip
+test_00023.jpg,1,short,waist
+test_00024.jpg,5,sleeveless,knee
+test_00025.jpg,7,,above knee
+test_00026.jpg,2,long,hip
+test_00027.jpg,4,long,hip
+test_00028.jpg,2,long,hip
+test_00029.jpg,2,long,above hip
+test_00030.jpg,9,,midi
+test_00031.jpg,7,,above knee
+test_00032.jpg,8,,floor
+test_00033.jpg,4,long,hip
+test_00034.jpg,2,long,waist
+test_00035.jpg,4,long,knee
+test_00036.jpg,8,,maxi
+test_00037.jpg,2,long,above hip
+test_00038.jpg,7,,knee
+test_00039.jpg,8,,floor
+test_00040.jpg,13,sleeveless,knee
+test_00041.jpg,7,,above knee
+test_00042.jpg,9,,above knee
+test_00043.jpg,8,,maxi
+test_00044.jpg,2,long,waist
+test_00045.jpg,8,,floor
+test_00046.jpg,12,sleeveless,above knee
+test_00047.jpg,8,,maxi
+test_00048.jpg,4,long,hip
+test_00049.jpg,4,¾,hip
+test_00050.jpg,4,long,hip

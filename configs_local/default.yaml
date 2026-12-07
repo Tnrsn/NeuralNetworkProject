@@ -1,0 +1,23 @@
+# SEN4107 Track A — default hyperparameters
+# Every experiment copies this file, changes ONE value, and gets a new run_name.
+
+backbone: resnet18
+image_size: 224
+batch_size: 32
+
+# Stage A: backbone frozen, train heads only
+epochs_frozen: 5
+# Stage B: everything unfrozen
+epochs_finetune: 15
+
+optimizer: AdamW
+lr_heads: 1.0e-3
+lr_backbone: 1.0e-4
+weight_decay: 1.0e-4
+
+dropout: 0.2            # applied before both heads
+label_smoothing: 0.0    # try 0.1 if overfitting
+class_weights: false     # try true for garment_length if imbalanced
+
+val_frac: 0.2
+seed: 42
