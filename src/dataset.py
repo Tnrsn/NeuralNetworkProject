@@ -1,11 +1,11 @@
+
 """
 Dataset, transforms and train/val split for Track A.
 
-Reads labeled CSVs, validates every row against taxonomy.py,
+Reads a single merged label CSV, validates every row against taxonomy.py,
 and returns (image, category_id, sleeve_idx, length_idx) per sample.
 """
 
-import os
 from pathlib import Path
 
 import pandas as pd
@@ -14,43 +14,40 @@ from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 
-from src.taxonomy import (
-    CATEGORIES, SLEEVE_TO_IDX, LENGTH_TO_IDX, HAS_SLEEVE,
-)
+from src.taxonomy import CATEGORIES, SLEEVE_TO_IDX, LENGTH_TO_IDX, HAS_SLEEVE
 
-# Map category name -> category_id
+
 _NAME_TO_ID = {name: cid for cid, (name, _, _) in CATEGORIES.items()}
 
-# ImageNet mean/std — used because the backbone was pretrained on ImageNet
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _get_image_path(image_dir, image_id):
+    image_name = str(image_id).strip()
+    if Path(image_name).suffix == "":
+        image_name += ".jpg"
+    return Path(image_dir) / image_name
 
 
 # ---------------------------------------------------------------------------
 # Data loading and validation
 # ---------------------------------------------------------------------------
 
-def load_labels(csv_paths, image_dir):
-    """Load one or more label CSVs, merge, drop unlabeled rows, validate.
+def load_labels(csv_path, image_dir):
+    """Load the merged CSV, drop unlabeled rows, and validate."""
 
-    Args:
-        csv_paths: list of paths to CSV files (labels_p1.csv, labels_p2.csv, etc.)
-        image_dir: path to data/cropped/
+    df = pd.read_csv(csv_path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
-    Returns:
-        DataFrame with columns: image_id, category_id, sleeve_idx, length_idx
-    """
-    frames = []
-    for p in csv_paths:
-        # keep_default_na=False so "N/A" stays a string, encoding handles BOM
-        df = pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-        frames.append(df)
-    df = pd.concat(frames, ignore_index=True)
-
-    # Drop rows where garment_length is empty (not labeled yet)
+    # Drop rows where garment_length is empty
     before = len(df)
     df = df[df["garment_length"].str.strip() != ""].copy()
     skipped = before - len(df)
+
     if skipped > 0:
         print(f"Skipped {skipped} unlabeled rows ({before} total, {len(df)} usable)")
 
@@ -60,30 +57,33 @@ def load_labels(csv_paths, image_dir):
     # Validate
     _validate(df, image_dir)
 
-    # Encode labels to indices
+    # Encode labels
     df["sleeve_idx"] = df.apply(_encode_sleeve, axis=1)
     df["length_idx"] = df["garment_length"].map(LENGTH_TO_IDX)
 
-    # Print summary
     _print_summary(df)
 
     return df[["image_id", "category_id", "sleeve_idx", "length_idx"]].copy()
 
 
 def _encode_sleeve(row):
-    """Encode sleeve_length to index. N/A or empty for no-sleeve categories -> -100."""
+    """Encode sleeve_length. -100 means ignore in CrossEntropyLoss."""
+
     cid = row["category_id"]
     sl = row["sleeve_length"].strip()
+
     if not HAS_SLEEVE[cid]:
-        # Categories 7-9 have no sleeve; -100 tells CrossEntropyLoss to ignore
         return -100
+
     if sl == "N/A" or sl == "":
         return -100
+
     return SLEEVE_TO_IDX[sl]
 
 
 def _validate(df, image_dir):
-    """Check every row. Raises ValueError on the first problem found."""
+    """Check every row and raise ValueError if errors are found."""
+
     errors = []
 
     for _, row in df.iterrows():
@@ -95,10 +95,12 @@ def _validate(df, image_dir):
         if pd.isna(cid):
             errors.append(f"{img_id}: unknown df2_class '{cls_name}'")
             continue
+
         cid = int(cid)
 
         # Image file exists
-        img_path = Path(image_dir) / f"{img_id}.jpg"
+        img_path = _get_image_path(image_dir, img_id)
+
         if not img_path.exists():
             errors.append(f"{img_id}: image not found at {img_path}")
 
@@ -106,11 +108,13 @@ def _validate(df, image_dir):
 
         # Validate garment_length
         gl = row["garment_length"].strip()
+
         if gl not in allowed_lengths:
             errors.append(f"{img_id}: garment_length '{gl}' not allowed for {cls_name}")
 
         # Validate sleeve_length
         sl = row["sleeve_length"].strip()
+
         if HAS_SLEEVE[cid]:
             if sl not in ("", "N/A") and sl not in allowed_sleeves:
                 errors.append(f"{img_id}: sleeve_length '{sl}' not allowed for {cls_name}")
@@ -124,9 +128,12 @@ def _validate(df, image_dir):
 
 
 def _print_summary(df):
-    """Print usable counts per category and per label value."""
+    """Print usable counts per category and label value."""
+
     print(f"\n--- Dataset summary: {len(df)} labeled images ---")
+
     print("\nPer category:")
+
     for cid in sorted(df["category_id"].unique()):
         name = CATEGORIES[int(cid)][0]
         count = (df["category_id"] == cid).sum()
@@ -136,6 +143,7 @@ def _print_summary(df):
     print(df["length_idx"].value_counts().sort_index().to_string())
 
     sleeve_valid = df[df["sleeve_idx"] != -100]
+
     if len(sleeve_valid) > 0:
         print("\nSleeve length distribution (excl. N/A):")
         print(sleeve_valid["sleeve_idx"].value_counts().sort_index().to_string())
@@ -146,12 +154,8 @@ def _print_summary(df):
 # ---------------------------------------------------------------------------
 
 def build_transforms(train, image_size=224):
-    """Build image transforms.
+    """Build image transforms."""
 
-    Both: resize to image_size x image_size, convert to tensor, ImageNet normalize.
-    Train only: horizontal flip, mild color jitter, small rotation.
-    No random crops — they could cut off the hem or cuffs, changing the true label.
-    """
     if train:
         return transforms.Compose([
             transforms.Resize((image_size, image_size)),
@@ -161,12 +165,12 @@ def build_transforms(train, image_size=224):
             transforms.ToTensor(),
             transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
         ])
-    else:
-        return transforms.Compose([
-            transforms.Resize((image_size, image_size)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
-        ])
+
+    return transforms.Compose([
+        transforms.Resize((image_size, image_size)),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -174,14 +178,7 @@ def build_transforms(train, image_size=224):
 # ---------------------------------------------------------------------------
 
 class TrackADataset(Dataset):
-    """PyTorch Dataset for Track A.
-
-    Each item returns:
-        image:       float tensor [3, 224, 224]
-        category_id: long tensor (scalar, 1-13)
-        sleeve_idx:  long tensor (scalar, 0-4 or -100 if no sleeve)
-        length_idx:  long tensor (scalar, 0-8)
-    """
+    """PyTorch Dataset for Track A."""
 
     def __init__(self, df, image_dir, transform=None):
         self.df = df.reset_index(drop=True)
@@ -193,8 +190,10 @@ class TrackADataset(Dataset):
 
     def __getitem__(self, idx):
         row = self.df.iloc[idx]
-        img_path = self.image_dir / f"{row['image_id']}.jpg"
-        image = Image.open(img_path).convert("RGB")
+        img_path = _get_image_path(self.image_dir, row["image_id"])
+
+        with Image.open(img_path) as img:
+            image = img.convert("RGB")
 
         if self.transform:
             image = self.transform(image)
@@ -211,22 +210,18 @@ class TrackADataset(Dataset):
 # ---------------------------------------------------------------------------
 
 def make_split(df, val_frac=0.2, seed=42):
-    """Split into train/val, stratified by garment_length.
+    """Split into train/val, stratified by garment_length."""
 
-    If a class has fewer than 2 samples, it goes entirely into train
-    (can't stratify with only 1 sample).
-    """
     from sklearn.model_selection import train_test_split
 
-    # Count samples per length class
     class_counts = df["length_idx"].value_counts()
     rare_classes = class_counts[class_counts < 2].index.tolist()
 
     if rare_classes:
-        # Pull out rare-class rows — they all go to train
         rare_mask = df["length_idx"].isin(rare_classes)
         df_rare = df[rare_mask]
         df_rest = df[~rare_mask]
+
         print(f"Note: {len(df_rare)} images in rare classes moved to train (too few to stratify)")
     else:
         df_rare = pd.DataFrame(columns=df.columns)
@@ -242,6 +237,7 @@ def make_split(df, val_frac=0.2, seed=42):
     train_df = pd.concat([train_rest, df_rare], ignore_index=True)
 
     print(f"Split: {len(train_df)} train, {len(val_df)} val")
+
     return train_df, val_df
 
 
@@ -249,10 +245,10 @@ def make_split(df, val_frac=0.2, seed=42):
 # DataLoader helper
 # ---------------------------------------------------------------------------
 
-def build_dataloaders(csv_paths, image_dir, batch_size=32, val_frac=0.2,
-                      seed=42, image_size=224, num_workers=0):
-    """End-to-end: load CSVs -> validate -> split -> DataLoaders."""
-    df = load_labels(csv_paths, image_dir)
+def build_dataloaders(csv_path, image_dir, batch_size=32, val_frac=0.2, seed=42, image_size=224, num_workers=0):
+    """Load the merged CSV, split, and create DataLoaders."""
+
+    df = load_labels(csv_path, image_dir)
     train_df, val_df = make_split(df, val_frac=val_frac, seed=seed)
 
     train_ds = TrackADataset(train_df, image_dir, build_transforms(train=True, image_size=image_size))
