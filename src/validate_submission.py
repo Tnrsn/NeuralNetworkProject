@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from taxonomy import (
+from .taxonomy import (
     CATEGORIES, SLEEVE_VALUES, LENGTH_VALUES, HAS_SLEEVE,
 )
 

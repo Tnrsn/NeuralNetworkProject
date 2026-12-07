@@ -10,10 +10,10 @@ from PIL import Image
 from tqdm import tqdm
 import yaml
 
-from dataset import build_transforms
-from masking import apply_mask
-from model import TrackAModel
-from taxonomy import (
+from .dataset import build_transforms
+from .masking import apply_mask
+from .model import TrackAModel
+from .taxonomy import (
     CATEGORIES, SLEEVE_VALUES, LENGTH_VALUES,
     SLEEVE_MASK, LENGTH_MASK, HAS_SLEEVE,
 )
@@ -193,7 +193,7 @@ def main():
 
     # Auto-validate
     print("\n── Running validator ──")
-    from src.validate_submission import validate
+    from .validate_submission import validate
     ok = validate(args.out, args.images)
     if ok:
         print("\n>>> SUCCESS — submission is valid <<<")
