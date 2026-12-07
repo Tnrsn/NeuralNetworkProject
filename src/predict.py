@@ -1,12 +1,3 @@
-"""
-Inference: test images + category file -> submission JSON.
-
-Usage:
-
-python -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --out submission.json
-
-"""
-
 import argparse
 import json
 import os
@@ -19,10 +10,10 @@ from PIL import Image
 from tqdm import tqdm
 import yaml
 
-from src.dataset import build_transforms
-from src.masking import apply_mask
-from src.model import TrackAModel
-from src.taxonomy import (
+from dataset import build_transforms
+from masking import apply_mask
+from model import TrackAModel
+from taxonomy import (
     CATEGORIES, SLEEVE_VALUES, LENGTH_VALUES,
     SLEEVE_MASK, LENGTH_MASK, HAS_SLEEVE,
 )

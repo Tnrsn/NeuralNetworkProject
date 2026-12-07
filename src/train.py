@@ -5,10 +5,6 @@ Training entry point for Track A.
 Two-stage training:
   Stage A: backbone frozen, train only the two heads.
   Stage B: everything unfrozen, lower learning rate for backbone.
-
-Usage:
-  python -m src.train --config configs/default.yaml
-  python -m src.train --config configs/default.yaml --overfit 32
 """
 
 import argparse
@@ -23,11 +19,11 @@ import yaml
 from sklearn.metrics import f1_score
 from tqdm import tqdm
 
-from src.dataset import build_dataloaders, load_labels, TrackADataset, build_transforms
-from src.losses import track_a_loss
-from src.masking import apply_mask
-from src.model import TrackAModel, set_backbone_trainable
-from src.taxonomy import LENGTH_VALUES, SLEEVE_MASK, LENGTH_MASK
+from dataset import build_dataloaders, load_labels, TrackADataset, build_transforms
+from losses import track_a_loss
+from masking import apply_mask
+from model import TrackAModel, set_backbone_trainable
+from taxonomy import LENGTH_VALUES, SLEEVE_MASK, LENGTH_MASK
 
 
 # ---------------------------------------------------------------------------

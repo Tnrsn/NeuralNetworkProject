@@ -9,8 +9,8 @@ Garment-length class weights compensate for dataset imbalance.
 import torch
 import torch.nn as nn
 
-from src.masking import apply_mask
-from src.taxonomy import SLEEVE_MASK, LENGTH_MASK
+from masking import apply_mask
+from taxonomy import SLEEVE_MASK, LENGTH_MASK
 
 
 def track_a_loss(sleeve_logits, length_logits, sleeve_idx, length_idx,

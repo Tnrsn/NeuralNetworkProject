@@ -8,21 +8,22 @@ Predict `sleeve_length` and `garment_length` for cropped garment images, given t
 pip install -r requirements.txt
 ```
 
-## Usage
+## Usage of the scripts
 
 ```bash
 # Train
 python -m src.train --config configs/default.yaml
+python -m src.train --config configs/default.yaml --overfit 32
 
 # Evaluate
 python -m src.evaluate --run outputs/<run_name>
 
 # Predict (test set)
-python -m src.predict --checkpoint outputs/<run_name>/best.pt \
-    --images <test_dir> --categories <file> \
-    --group G<nn> --out G<nn>_A_submission.json
+python -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --out submission.json
 
 # Validate submission
+python -m src.validate_submission submission.json --images <test_dir>
+or
 python -m src.validate_submission <json> --images <dir>
 
 # Run tests

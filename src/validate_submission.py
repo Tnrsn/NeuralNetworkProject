@@ -1,19 +1,10 @@
-"""
-Validate a Track A submission JSON against DESIGN.md §2, §3, §6.8.
-
-Usage:
-  python -m src.validate_submission submission.json --images <test_dir>
-
-Exits non-zero on any error. Lists every problem found.
-"""
-
 import argparse
 import json
 import os
 import sys
 from pathlib import Path
 
-from src.taxonomy import (
+from taxonomy import (
     CATEGORIES, SLEEVE_VALUES, LENGTH_VALUES, HAS_SLEEVE,
 )
 

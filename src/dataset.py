@@ -14,7 +14,7 @@ from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 
-from src.taxonomy import CATEGORIES, SLEEVE_TO_IDX, LENGTH_TO_IDX, HAS_SLEEVE
+from taxonomy import CATEGORIES, SLEEVE_TO_IDX, LENGTH_TO_IDX, HAS_SLEEVE
 
 
 _NAME_TO_ID = {name: cid for cid, (name, _, _) in CATEGORIES.items()}
