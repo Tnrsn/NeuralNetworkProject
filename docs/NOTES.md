@@ -203,3 +203,49 @@ DataLoader → batch (images [32,3,224,224], cat_ids [32], sleeve_idx [32], leng
 
 4. **Q: Why save the best model by F1 instead of by loss?**
    A: Loss can improve while the model gets worse at rare classes (it focuses on common ones). Macro-F1 weights all classes equally, so the saved model is the one that does best across all garment lengths.
+
+---
+
+## M8 — Predict + Validate (`src/predict.py`, `src/validate_submission.py`)
+
+**What was built**
+- `src/predict.py`: loads checkpoint, runs inference on test images with category file, writes submission JSON, auto-validates
+- `src/validate_submission.py`: checks every rule from DESIGN.md §2, §3, §6.8 — exits non-zero on any error
+- `docs/SUBMISSION_STEPS.md`: step-by-step commands for the 20-minute submission window
+
+**Key decisions**
+- **`read_categories()` is the only function to edit** if the test-set category format is unexpected. Supports CSV (with category_id or category name) and JSON (list or dict). Everything else is format-agnostic.
+- **Same transforms as validation**, imported from `dataset.py` — not copied. `build_transforms(train=False)` gives resize + ImageNet normalise, no augmentation.
+- **`pretrained=False`** when loading the model for inference — we load our own weights from `best.pt`, not ImageNet weights. The architecture is the same (same backbone, dropout, heads).
+- **`sleeve_length` omitted for categories 7, 8, 9** — the JSON key is simply not added. For categories 5, 6, 12, 13, masking forces `sleeveless` (only allowed value).
+- **`ensure_ascii=False`** in `json.dump` so `¾` is written as the Unicode character, not escaped. The `¾` string comes only from `taxonomy.py`.
+- **Auto-validation** at the end of predict.py — the validator runs automatically and prints SUCCESS or FAILED. No chance of submitting an invalid JSON.
+
+**How one image goes from file to JSON entry**
+```
+test_00001.jpg (file on disk)
+  → Image.open().convert("RGB")
+  → resize 224×224, ToTensor, ImageNet normalize → [1, 3, 224, 224]
+  → model.forward() → sleeve_logits [1,5], length_logits [1,9]
+  → apply_mask(sleeve_logits, cat_id=1, SLEEVE_MASK) → masked [1,5]
+  → apply_mask(length_logits, cat_id=1, LENGTH_MASK) → masked [1,9]
+  → argmax → sleeve_pred=1, length_pred=3
+  → SLEEVE_VALUES[1]="short", LENGTH_VALUES[3]="hip"
+  → {"image_id": "test_00001.jpg", "category_id": 1,
+     "attributes": {"sleeve_length": "short", "garment_length": "hip"}}
+```
+
+**Rehearsal result (50 val images, 2-epoch checkpoint)**
+- Time: 1.5s for 50 images
+- Validator: SUCCESS
+- Accuracy vs answer key: length 66%, sleeve 94% (only 2 epochs of training)
+
+**Likely instructor questions**
+1. **Q: Why do you set `pretrained=False` when loading the model for inference?**
+   A: We're loading our own trained weights from `best.pt`, not ImageNet weights. `pretrained=False` avoids downloading ImageNet weights that would immediately be overwritten by `load_state_dict()`.
+
+2. **Q: What guarantees that the model never predicts a value not allowed for the category?**
+   A: `apply_mask()` sets disallowed logits to -1e9 before `argmax`. Since -1e9 is always smaller than any real logit, `argmax` can never pick a disallowed class. The mask comes from `taxonomy.py`, the same source as the validator.
+
+3. **Q: Why is `read_categories()` isolated in one function?**
+   A: The test-set category format is unknown until 20:00. By putting all parsing in one function, we can adapt to any format by editing 10 lines, not rewriting the pipeline. The rest of predict.py doesn't care how categories were parsed.
