@@ -62,7 +62,7 @@ def _calculate_length_weights(train_loader, device):
             "with a 'length_idx' column to calculate class weights."
         )
 
-    targets = torch.tensor(dataset.df["length_idx"].to_numpy(copy=True), dtype=torch.long)
+    targets = torch.tensor(np.asarray(dataset.df["length_idx"].tolist(), dtype=np.int64), dtype=torch.long)
 
     counts = torch.bincount(targets, minlength=len(LENGTH_VALUES)).float()
     total = counts.sum()
