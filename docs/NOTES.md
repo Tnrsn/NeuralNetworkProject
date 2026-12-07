@@ -110,3 +110,96 @@ image [B,3,224,224]
 
 4. **Q: Why use `-1e9` instead of `-inf` for masking?**
    A: `-inf` can produce NaN gradients when backpropagating through softmax. `-1e9` is large enough that softmax gives ~0 probability but stays numerically stable.
+
+---
+
+## M4 — Dataset (`src/dataset.py`)
+
+**What was built**
+- `src/dataset.py`: loads label CSVs, validates against taxonomy, encodes labels to indices, builds PyTorch Dataset and DataLoaders with train/val split
+- `outputs/m4_label_check.png`: 4×4 image grid with labels for visual verification
+
+**Key decisions**
+- **Read with `keep_default_na=False`** so pandas doesn't turn the string `"N/A"` into `NaN`. Sleeve "N/A" means "no sleeve for this category" — it's a valid value, not missing data.
+- **Skip unlabeled rows** (empty `garment_length`) so we can train on whatever is labeled so far. As labeling progresses, the dataset grows automatically.
+- **Sleeve index = -100 for no-sleeve categories.** PyTorch's `CrossEntropyLoss(ignore_index=-100)` will skip these in the loss — the model isn't penalised for sleeve predictions on shorts/trousers/skirts.
+- **No random crops** in augmentation — cropping could cut off the hem or cuffs, changing what the true label should be. We use resize, flip, color jitter and mild rotation instead.
+- **Rare-class handling in split:** If a garment_length class has fewer than 2 samples, it goes entirely to train (can't stratify with 1 sample). Avoids crashes on partially-labeled data.
+
+**Data flow**
+```
+labels_p1.csv + labels_p2.csv
+  → pd.concat → drop unlabeled → validate → encode indices
+  → make_split (80/20 stratified by garment_length)
+  → TrackADataset (loads image, applies transforms)
+  → DataLoader (batches of 32)
+  → (images [32,3,224,224], category_id [32], sleeve_idx [32], length_idx [32])
+```
+
+**Concepts**
+- **ImageNet normalisation:** The backbone was pretrained on ImageNet, where images were normalised with mean=[0.485, 0.456, 0.406] and std=[0.229, 0.224, 0.225]. We must apply the same normalisation so the features match what the backbone expects.
+- **Stratified split:** Ensures each garment_length class appears in both train and val in the same proportion. Without this, rare classes might end up entirely in one split.
+- **`ignore_index=-100`:** A PyTorch convention. When CrossEntropyLoss sees a target of -100, it skips that sample entirely — no gradient, no loss contribution. Perfect for categories without sleeves.
+
+**Likely instructor questions**
+1. **Q: Why not just drop columns with "N/A" or use NaN for missing sleeves?**
+   A: We need to distinguish "this category has no sleeve" (→ ignore in loss) from "not labeled yet" (→ skip the row entirely). -100 and empty string serve these two different purposes.
+
+2. **Q: Why ImageNet mean/std and not compute your own from the garment images?**
+   A: The backbone was trained with ImageNet normalisation. Using different values would shift the input distribution away from what the pretrained layers expect, hurting transfer learning.
+
+3. **Q: Why is random cropping dangerous for this task?**
+   A: A crop that cuts off the bottom hem could make a "maxi" dress look "knee-length". The label would be wrong for the visible portion. Resize preserves the full garment.
+
+---
+
+## M5 — Losses + Training (`src/losses.py`, `src/train.py`)
+
+**What was built**
+- `src/losses.py`: `track_a_loss()` — masks both logit sets by category, then `CrossEntropyLoss` on each; returns total + parts for logging
+- `src/train.py`: full training loop with two stages, CSV logging, checkpoint saving, and an `--overfit N` sanity-check mode
+- `configs/default.yaml`: all hyperparameters from DESIGN.md §7 (already existed from M1, unchanged)
+
+**Key decisions**
+- **Masking happens inside the loss function**, not in the training loop. This guarantees masking is never forgotten — any code that calls `track_a_loss` gets masked logits automatically.
+- **`ignore_index=-100` only on the sleeve head.** The length head always has a valid target. The sleeve head uses -100 for categories 7-9 (no sleeve), so CrossEntropyLoss skips those samples.
+- **Two-stage training with separate learning rates.** Stage A freezes the backbone and trains only the heads (lr=1e-3). Stage B unfreezes everything — the backbone gets lr=1e-4 (10× smaller) so the pretrained features change slowly, while the heads keep lr=1e-3.
+- **Best checkpoint saved by val macro-F1 on garment_length**, not by loss. F1 is the metric that matters for imbalanced classes, and garment_length is the harder task (9 classes vs 5).
+- **MPS → CUDA → CPU device selection.** MPS is Apple Silicon GPU (what the team has locally). Training will switch to CUDA on Colab/Kaggle.
+- **Overfit mode** (`--overfit 32`): trains on N images with no val split, backbone unfrozen. If train accuracy reaches ~100%, the pipeline is wired correctly (data loads, loss computes gradients, model learns).
+
+**Data flow through training**
+```
+DataLoader → batch (images [32,3,224,224], cat_ids [32], sleeve_idx [32], length_idx [32])
+  → model.forward(images) → sleeve_logits [32,5], length_logits [32,9]
+  → track_a_loss:
+      apply_mask(sleeve_logits, cat_ids, SLEEVE_MASK) → masked [32,5]
+      apply_mask(length_logits, cat_ids, LENGTH_MASK) → masked [32,9]
+      CrossEntropyLoss(ignore_index=-100)(masked_sleeve, sleeve_idx) → sleeve_loss
+      CrossEntropyLoss()(masked_length, length_idx) → length_loss
+      total = sleeve_loss + length_loss
+  → optimizer.zero_grad() → loss.backward() → optimizer.step()
+```
+
+**Concepts**
+- **Overfit test:** If a model can't memorise 32 images, something is wrong in the pipeline — wrong shapes, broken gradients, bad preprocessing. It's the first sanity check before spending hours on a full run.
+- **Parameter groups in AdamW:** We pass a list of dicts to the optimiser, each with its own `lr`. This lets the backbone learn 10× slower than the heads, protecting pretrained features from large updates.
+- **Macro-F1:** Averages F1 across all classes equally, regardless of class size. A model that only predicts the majority class gets high accuracy but low macro-F1.
+
+**Overfit test result**
+- Length accuracy: 100% from step 4 (32 images, 9 classes)
+- Sleeve accuracy: ~80-90% (fluctuates due to data augmentation on ~20 valid samples)
+- Loss: 3.09 → 0.001 — pipeline is working end-to-end
+
+**Likely instructor questions**
+1. **Q: Why is masking done inside the loss function and not in the training loop?**
+   A: Putting it in the loss guarantees it's never skipped. If masking were in the loop, someone could forget to call it when writing evaluate.py or predict.py. The loss function is the single place where logits meet targets.
+
+2. **Q: Why not use the same learning rate for the backbone and the heads?**
+   A: The backbone has pretrained features that are already useful. A large learning rate would destroy them. The heads are random and need to learn fast. Separate rates let each learn at the right speed.
+
+3. **Q: What does the overfit test prove?**
+   A: That the full pipeline is wired correctly: data loads, transforms work, the model produces the right shapes, gradients flow, and the optimiser updates weights. If the model can't memorise 32 images, there's a bug.
+
+4. **Q: Why save the best model by F1 instead of by loss?**
+   A: Loss can improve while the model gets worse at rare classes (it focuses on common ones). Macro-F1 weights all classes equally, so the saved model is the one that does best across all garment lengths.
