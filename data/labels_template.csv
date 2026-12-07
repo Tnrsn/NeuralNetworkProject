@@ -1,8 +1,8 @@
-image_id,df2_class,sleeve_length,garment_length
+﻿image_id,df2_class,sleeve_length,garment_length
 452696751,long sleeve top,long,waist
 452696763,long sleeve top,long,waist
-452696779,short sleeve top,elbow,above hip
-452696815,long sleeve top,¾,hip
+452696779,short sleeve top,elbow,hip
+452696815,long sleeve top,¾,above knee
 452696838,short sleeve top,elbow,hip
 452696839,short sleeve top,elbow,above hip
 452696871,short sleeve top,elbow,waist
@@ -10,33 +10,33 @@ image_id,df2_class,sleeve_length,garment_length
 452696980,long sleeve top,long,waist
 452697045,short sleeve top,short,cropped
 452697054,long sleeve top,long,waist
-452697141,long sleeve top,long,knee
+452697141,trousers,N/A,floor
 452697142,long sleeve top,long,hip
 452697177,long sleeve top,long,hip
-452697185,long sleeve top,long,above hip
+452697185,long sleeve top,long,hip
 452697186,long sleeve top,long,hip
 452697189,long sleeve top,long,hip
 452701581,long sleeve top,long,above hip
 452701633,short sleeve top,short,hip
-452701667,short sleeve top,elbow,above hip
+452701667,short sleeve top,elbow,hip
 452701871,long sleeve top,¾,waist
 452701948,vest,sleeveless,hip
 452701959,vest,sleeveless,waist
 452702009,vest,sleeveless,waist
 452702057,long sleeve top,long,hip
 452707730,short sleeve top,elbow,waist
-452707819,short sleeve top,short,above knee
+452707819,short sleeve top,short,knee
 452707887,long sleeve top,long,above hip
 452707901,short sleeve top,elbow,waist
 452708037,long sleeve top,long,waist
 452708228,long sleeve top,long,above hip
 452708230,short sleeve top,short,hip
 452708280,long sleeve top,¾,hip
-452708285,long sleeve top,long,waist
-452708363,short sleeve top,short,waist
-452708364,short sleeve top,short,waist
+452708285,long sleeve top,long,above knee
+452708363,short sleeve top,short,above hip
+452708364,short sleeve top,short,above hip
 452708366,short sleeve top,short,hip
-452708368,short sleeve top,short,waist
+452708368,short sleeve top,short,above hip
 452708403,long sleeve top,long,hip
 452712953,short sleeve top,elbow,hip
 452713407,long sleeve top,long,hip
@@ -55,12 +55,12 @@ image_id,df2_class,sleeve_length,garment_length
 452717570,long sleeve top,long,above hip
 452717586,long sleeve top,long,above hip
 452717640,long sleeve top,long,waist
-452717687,long sleeve top,long,above hip
+452717687,long sleeve top,long,hip
 452717740,sling,sleeveless,hip
-452723192,short sleeve top,short,above hip
+452723192,short sleeve top,short,hip
 452723263,long sleeve top,long,above hip
 452723309,long sleeve top,long,hip
-452723341,long sleeve top,long,waist
+452723341,long sleeve top,long,above hip
 452723378,short sleeve top,elbow,above hip
 452723468,short sleeve top,elbow,above hip
 452723478,long sleeve top,long,hip
@@ -69,8 +69,8 @@ image_id,df2_class,sleeve_length,garment_length
 452723617,vest,sleeveless,above hip
 452723636,vest,sleeveless,waist
 452723700,long sleeve top,long,waist
-452723711,short sleeve top,elbow,waist
-452723712,long sleeve top,long,waist
+452723711,short sleeve top,elbow,hip
+452723712,long sleeve top,long,above hip
 452723799,short sleeve top,elbow,above hip
 452728908,long sleeve top,long,above hip
 452728944,vest,sleeveless,hip
@@ -113,9 +113,9 @@ image_id,df2_class,sleeve_length,garment_length
 452739663,short sleeve top,short,waist
 452739664,short sleeve top,short,waist
 452739676,vest,sleeveless,hip
-452739685,sling,sleeveless,hip
-452739719,long sleeve top,¾,above hip
-452739721,long sleeve top,¾,above hip
+452739685,sling dress,sleeveless,maxi
+452739719,long sleeve top,¾,hip
+452739721,long sleeve top,¾,hip
 452739864,long sleeve top,¾,waist
 452744044,short sleeve top,elbow,waist
 452744212,vest,sleeveless,waist
@@ -135,7 +135,7 @@ image_id,df2_class,sleeve_length,garment_length
 452748204,vest,sleeveless,waist
 452748288,vest,sleeveless,cropped
 452748549,short sleeve top,short,above hip
-452810795,sling,sleeveless,above hip
+452810795,sling,sleeveless,hip
 452868478,short sleeve top,short,waist
 452950390,short sleeve top,elbow,waist
 452950399,short sleeve top,short,waist
@@ -201,7 +201,7 @@ image_id,df2_class,sleeve_length,garment_length
 455913905,short sleeve top,short,waist
 455947608,vest,sleeveless,waist
 455947736,short sleeve top,elbow,cropped
-455950465,vest,sleeveless,knee
+455950465,vest dress,sleeveless,midi
 455965835,short sleeve top,elbow,waist
 455965838,short sleeve top,elbow,above hip
 455975037,vest,sleeveless,knee
@@ -223,7 +223,7 @@ image_id,df2_class,sleeve_length,garment_length
 456213928,long sleeve top,long,above hip
 456778529,long sleeve top,¾,above hip
 456807541,short sleeve top,short,waist
-456841377,vest,sleeveless,above hip
+456841377,vest,sleeveless,hip
 456841378,vest,sleeveless,above hip
 456847084,short sleeve top,short,waist
 456847140,long sleeve top,long,waist
@@ -271,7 +271,7 @@ image_id,df2_class,sleeve_length,garment_length
 458761327,long sleeve top,long,cropped
 458766473,vest,sleeveless,cropped
 458784697,vest,sleeveless,cropped
-458815357,long sleeve top,long,above hip
+458815357,long sleeve top,long,hip
 458840089,long sleeve top,¾,waist
 458840098,short sleeve top,short,waist
 459015578,long sleeve top,long,waist
@@ -309,7 +309,7 @@ image_id,df2_class,sleeve_length,garment_length
 459997208,short sleeve top,elbow,hip
 460011579,long sleeve top,long,waist
 460011664,long sleeve top,long,waist
-460044343,vest,sleeveless,hip
+460044343,trousers,N/A,floor
 460044353,short sleeve top,elbow,waist
 460046211,long sleeve top,long,waist
 460294104,short sleeve top,elbow,above hip
@@ -317,7 +317,7 @@ image_id,df2_class,sleeve_length,garment_length
 460460080,short sleeve top,short,waist
 460460084,short sleeve top,elbow,above hip
 460460111,vest,sleeveless,waist
-460460118,long sleeve top,long,above hip
+460460118,long sleeve top,long,hip
 461074943,short sleeve top,elbow,above hip
 461108847,short sleeve top,short,waist
 461157731,long sleeve top,long,above hip
@@ -542,7 +542,7 @@ image_id,df2_class,sleeve_length,garment_length
 470151281,long sleeve top,long,hip
 470151285,short sleeve top,short,above hip
 470151315,vest,sleeveless,waist
-470171986,long sleeve top,long,waist
+470171986,trousers,N/A,floor
 470177051,long sleeve top,long,waist
 470177112,vest,sleeveless,waist
 470181970,short sleeve top,short,hip
@@ -714,7 +714,7 @@ image_id,df2_class,sleeve_length,garment_length
 479219491,long sleeve top,long,hip
 479219503,long sleeve top,long,above hip
 479312791,short sleeve top,short,above hip
-479512238,vest,sleeveless,waist
+479512238,trousers,N/A,floor
 479512249,vest,sleeveless,cropped
 479562250,short sleeve top,short,above hip
 479566765,long sleeve top,long,waist

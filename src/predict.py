@@ -2,12 +2,9 @@
 Inference: test images + category file -> submission JSON.
 
 Usage:
-  python -m src.predict \
-      --checkpoint outputs/default/best.pt \
-      --config outputs/default/config.yaml \
-      --images <test_dir> \
-      --categories <category_file> \
-      --out submission.json
+
+python -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --out submission.json
+
 """
 
 import argparse

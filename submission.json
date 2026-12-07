@@ -1,0 +1,385 @@
+[
+  {
+    "image_id": "test_00001.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "maxi"
+    }
+  },
+  {
+    "image_id": "test_00002.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00003.jpg",
+    "category_id": 9,
+    "attributes": {
+      "garment_length": "midi"
+    }
+  },
+  {
+    "image_id": "test_00004.jpg",
+    "category_id": 9,
+    "attributes": {
+      "garment_length": "midi"
+    }
+  },
+  {
+    "image_id": "test_00005.jpg",
+    "category_id": 12,
+    "attributes": {
+      "garment_length": "midi",
+      "sleeve_length": "sleeveless"
+    }
+  },
+  {
+    "image_id": "test_00006.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "knee",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00007.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00008.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00009.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00010.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00011.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00012.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00013.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "maxi"
+    }
+  },
+  {
+    "image_id": "test_00014.jpg",
+    "category_id": 1,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "elbow"
+    }
+  },
+  {
+    "image_id": "test_00015.jpg",
+    "category_id": 1,
+    "attributes": {
+      "garment_length": "cropped",
+      "sleeve_length": "short"
+    }
+  },
+  {
+    "image_id": "test_00016.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00017.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00018.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "floor"
+    }
+  },
+  {
+    "image_id": "test_00019.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00020.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00021.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00022.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00023.jpg",
+    "category_id": 1,
+    "attributes": {
+      "garment_length": "cropped",
+      "sleeve_length": "short"
+    }
+  },
+  {
+    "image_id": "test_00024.jpg",
+    "category_id": 5,
+    "attributes": {
+      "garment_length": "cropped",
+      "sleeve_length": "sleeveless"
+    }
+  },
+  {
+    "image_id": "test_00025.jpg",
+    "category_id": 7,
+    "attributes": {
+      "garment_length": "above knee"
+    }
+  },
+  {
+    "image_id": "test_00026.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above knee",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00027.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00028.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00029.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00030.jpg",
+    "category_id": 9,
+    "attributes": {
+      "garment_length": "midi"
+    }
+  },
+  {
+    "image_id": "test_00031.jpg",
+    "category_id": 7,
+    "attributes": {
+      "garment_length": "above knee"
+    }
+  },
+  {
+    "image_id": "test_00032.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "floor"
+    }
+  },
+  {
+    "image_id": "test_00033.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00034.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "above hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00035.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "knee",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00036.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "floor"
+    }
+  },
+  {
+    "image_id": "test_00037.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00038.jpg",
+    "category_id": 7,
+    "attributes": {
+      "garment_length": "knee"
+    }
+  },
+  {
+    "image_id": "test_00039.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "floor"
+    }
+  },
+  {
+    "image_id": "test_00040.jpg",
+    "category_id": 13,
+    "attributes": {
+      "garment_length": "above knee",
+      "sleeve_length": "sleeveless"
+    }
+  },
+  {
+    "image_id": "test_00041.jpg",
+    "category_id": 7,
+    "attributes": {
+      "garment_length": "knee"
+    }
+  },
+  {
+    "image_id": "test_00042.jpg",
+    "category_id": 9,
+    "attributes": {
+      "garment_length": "midi"
+    }
+  },
+  {
+    "image_id": "test_00043.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "maxi"
+    }
+  },
+  {
+    "image_id": "test_00044.jpg",
+    "category_id": 2,
+    "attributes": {
+      "garment_length": "waist",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00045.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "maxi"
+    }
+  },
+  {
+    "image_id": "test_00046.jpg",
+    "category_id": 12,
+    "attributes": {
+      "garment_length": "above knee",
+      "sleeve_length": "sleeveless"
+    }
+  },
+  {
+    "image_id": "test_00047.jpg",
+    "category_id": 8,
+    "attributes": {
+      "garment_length": "maxi"
+    }
+  },
+  {
+    "image_id": "test_00048.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  },
+  {
+    "image_id": "test_00049.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "knee",
+      "sleeve_length": "¾"
+    }
+  },
+  {
+    "image_id": "test_00050.jpg",
+    "category_id": 4,
+    "attributes": {
+      "garment_length": "hip",
+      "sleeve_length": "long"
+    }
+  }
+]
