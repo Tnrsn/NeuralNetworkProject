@@ -8,7 +8,7 @@ from sklearn.metrics import confusion_matrix
 
 from masking import apply_mask
 from taxonomy import SLEEVE_MASK, LENGTH_MASK, LENGTH_VALUES
-from dataset import ClothingDataset, train_transform
+from datasetT import ClothingDataset, train_transform
 from model import TrackAModel, set_backbone_trainable
 
 dataset = ClothingDataset(csv_file="data/labels_template.csv", image_dir="data/cropped", transform=train_transform)
