@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 
+#This is a custom Resnet implementation, we're not going to use main.py at all because of time limitations
 
 class block(nn.Module):
     def __init__(self, in_channels, out_channels, identity_downsample=None, stride=1):
