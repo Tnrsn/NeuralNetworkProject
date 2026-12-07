@@ -19,7 +19,9 @@ python -m src.train --config configs/default.yaml --overfit 32
 python -m src.evaluate --run outputs/<run_name>
 
 # Predict (test set)
+#For Windows
 python -m src.predict --checkpoint outputs/default/best.pt --config outputs/default/config.yaml --images outputs/rehearsal/test --categories outputs/rehearsal/categories.csv --out submission.json
+#For Macos
 
 # Validate submission
 python -m src.validate_submission submission.json --images <test_dir>
