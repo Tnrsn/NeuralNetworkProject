@@ -3,7 +3,7 @@ train_val/
 train_val.zip
 
 # Outputs (checkpoints, logs, plots)
-outputs/
+# outputs/
 
 # Python
 __pycache__/
