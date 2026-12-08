@@ -10,10 +10,10 @@ from PIL import Image
 from tqdm import tqdm
 import yaml
 
-from dataset import build_transforms
-from masking import apply_mask
-from model import TrackAModel
-from taxonomy import (
+from .dataset import build_transforms
+from .masking import apply_mask
+from .model import TrackAModel
+from .taxonomy import (
     CATEGORIES, SLEEVE_VALUES, LENGTH_VALUES,
     SLEEVE_MASK, LENGTH_MASK, HAS_SLEEVE,
 )
