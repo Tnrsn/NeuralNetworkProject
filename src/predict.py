@@ -101,60 +101,47 @@ def predict(checkpoint_path, config_path, image_dir, category_file):
     device = _get_device()
     print(f"Device: {device}")
 
-    # Load config and model
     with open(config_path) as f:
         cfg = yaml.safe_load(f)
 
-    model = TrackAModel(
-        backbone=cfg["backbone"],
-        pretrained=False,  # we load our own weights
-        dropout=cfg.get("dropout", 0.2),
-    )
+    model = TrackAModel(backbone=cfg["backbone"], pretrained=False, dropout=cfg.get("dropout", 0.2))
     model.load_state_dict(torch.load(checkpoint_path, map_location=device, weights_only=True))
     model.to(device)
     model.eval()
 
-    # Same transforms as validation — no augmentation
     transform = build_transforms(train=False, image_size=cfg.get("image_size", 224))
 
-    # Read categories
     categories = read_categories(category_file)
     print(f"Loaded {len(categories)} image-category pairs")
 
-    # Predict each image
     image_dir = Path(image_dir)
     predictions = []
 
     with torch.no_grad():
         for img_id, cat_id in tqdm(sorted(categories.items()), desc="Predicting"):
-            # Load and preprocess
-            img_path = image_dir / img_id
+            filename = Path(img_id).name
+            img_path = image_dir / filename
+
             if not img_path.exists():
-                # Try adding .jpg
-                img_path = image_dir / f"{img_id}.jpg"
+                raise FileNotFoundError(f"Image not found: {img_path}")
+
             image = Image.open(img_path).convert("RGB")
-            image = transform(image).unsqueeze(0).to(device)  # [1, 3, 224, 224]
+            image = transform(image).unsqueeze(0).to(device)
 
             cat_tensor = torch.tensor([cat_id], dtype=torch.long, device=device)
 
-            # Forward pass
             sleeve_logits, length_logits = model(image)
 
-            # Mask and argmax
             masked_sleeve = apply_mask(sleeve_logits, cat_tensor, SLEEVE_MASK)
             masked_length = apply_mask(length_logits, cat_tensor, LENGTH_MASK)
 
             sleeve_pred = masked_sleeve.argmax(dim=1).item()
             length_pred = masked_length.argmax(dim=1).item()
 
-            # Map indices to strings via taxonomy.py
-            length_str = LENGTH_VALUES[length_pred]
-            attributes = {"garment_length": length_str}
+            attributes = {"garment_length": LENGTH_VALUES[length_pred]}
 
-            # Omit sleeve_length for categories 7, 8, 9
             if HAS_SLEEVE[cat_id]:
-                sleeve_str = SLEEVE_VALUES[sleeve_pred]
-                attributes["sleeve_length"] = sleeve_str
+                attributes["sleeve_length"] = SLEEVE_VALUES[sleeve_pred]
 
             predictions.append({
                 "image_id": img_id,
